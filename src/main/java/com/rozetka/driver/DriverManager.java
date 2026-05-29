@@ -1,15 +1,15 @@
 package com.rozetka.driver;
 
-import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.ie.InternetExplorerDriver;
 
 public class DriverManager {
 
     private static WebDriver driver;
-
     protected static DriverName driverType;
 
     private DriverManager() {
@@ -20,19 +20,19 @@ public class DriverManager {
         if (null == driver) {
             switch (driverName) {
                 case FIREFOX: {
-                    WebDriverManager.firefoxdriver().setup();
-                    driver = new FirefoxDriver();
+                    FirefoxOptions options = new FirefoxOptions();
+                    driver = new FirefoxDriver(options);
                     break;
                 }
                 case IE: {
-                    WebDriverManager.iedriver().setup();
                     driver = new InternetExplorerDriver();
                     break;
                 }
                 case CHROME:
                 default: {
-                    WebDriverManager.chromedriver().setup();
-                    driver = new ChromeDriver();
+                    ChromeOptions options = new ChromeOptions();
+                    options.addArguments("--remote-allow-origins=*");
+                    driver = new ChromeDriver(options);
                 }
             }
             driver.manage().window().maximize();
@@ -51,4 +51,3 @@ public class DriverManager {
         }
     }
 }
-
